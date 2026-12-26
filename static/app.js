@@ -22,7 +22,8 @@ function showStatus(element, message, kind = '', url) {
   if (typeof url !== 'string') return;
   try {
     const parsed = new URL(url);
-    if (parsed.protocol !== 'https:' || !/(^|\.)(notion\.so|notion\.site)$/.test(parsed.hostname)) return;
+    const trustedHost = parsed.hostname === 'app.notion.com' || /(^|\.)(notion\.so|notion\.site)$/.test(parsed.hostname);
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password || !trustedHost) return;
     const link = document.createElement('a');
     link.href = parsed.href;
     link.target = '_blank';
