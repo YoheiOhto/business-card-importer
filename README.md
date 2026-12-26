@@ -182,9 +182,13 @@ uv run --locked python -m unittest discover -s tests -v
 - ターミナルで `security add-generic-password` によりトークンを登録した後、`sync.py --check` がすべて通りました。実際の名刺22枚を `sync.py` で読み取り、テスト用DBに22行を作成しました（失敗0件、1枚あたり約40〜50秒）。目視で照合した名刺では文字の誤読はなく、部署の一部が役職列に入る振り分けの違いがありました。
 - 各ページに名刺の画像と読み取った全文が入ること、写真と全文がない既存の行に後から追加されることを、Notion で確認しました。「学会」（選択）と「日付」（日付）の列を追加し、値は Notion 上で設定しました。`--event`・`--date` による実DBへの設定は未確認です。
 
+### 2026-12-26 local checks
+
+- [x] Test HTTPS links to `app.notion.com` for created and duplicate cards using simulated API responses (`node --test tests/test_links.js`).
+
 ### 残りの TODO
 
 - [ ] アプリを普段使う方法で起動し、ログインキーチェーンの項目が見つからなかった原因を確認する。項目の取得後、通常画面の **Notion に登録** から別の架空の名刺を1件作り、修正値が保存されるところまで確認する。
-- [ ] 通常画面の「Notion で開く」と、同じメールアドレスで再登録したときの重複表示を実DBで確認する。今回の Notion 側で確認したページURLは `app.notion.com` だったため、通常画面でもこのホストのリンクを扱えるようにする。
+- [ ] 通常画面の「Notion で開く」と、同じメールアドレスで再登録したときの重複表示を実DBで確認する。
 - [ ] `sync.py --event … --date …` で、実DBの「学会」「日付」列が設定されることを確認する。新しい学会名の選択肢を内部接続から作れるかも確かめる。
 - [ ] 部署と役職の振り分けが崩れる名刺が多い場合は、プロンプトを調整する。
